@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "resto_book",
 		"logo": "/assets/resto_book/images/restobook-logo.svg",
 		"title": "RestoBook",
-		"route": "/desk/restobook",
+		"route": "/app/restobook",
 		"has_permission": "resto_book.utils.permissions.has_app_permission",
 	}
 ]

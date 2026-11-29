@@ -14,7 +14,7 @@ def setting(fieldname, default=None):
 
 
 def settings_link() -> str:
-	return '<a href="/desk/restobook-settings">' + _("RestoBook Settings") + "</a>"
+	return '<a href="/app/restobook-settings">' + _("RestoBook Settings") + "</a>"
 
 
 def default_outlet() -> str | None:

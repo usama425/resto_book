@@ -152,7 +152,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/resto_book --branch version-16
+bench get-app https://github.com/usama425/resto_book --branch version-15
 
 # install on any site (ERPNext is optional)
 bench --site your-site.local install-app resto_book
@@ -174,7 +174,7 @@ On install, RestoBook creates:
 
 ## Getting started
 
-1. Open **RestoBook** from the apps screen (the sidebar on v14), or go to `/desk/restobook`.
+1. Open **RestoBook** from the apps screen (the sidebar on v14), or go to `/app/restobook`.
 2. In **RestoBook Settings**, set tax (included in prices or added), service charge, cash rounding, kitchen thresholds and reservation rules. To try everything straight away, click **Load Sample Data**. It adds 21 ingredients with opening stock, 7 dishes with recipes (including a prep sauce), modifier groups and 10 tables.
 3. Check your **Restaurant Outlet** opening hours and add your **Dining Tables**.
 4. Build the menu: **Menu Categories**, **Menu Items**, **Modifier Groups** and a **Recipe** for each dish.
@@ -291,7 +291,7 @@ Cost and margin fields are on **permission level 1**, so waiters and cashiers ne
 | **Ingredient Stock Balance** | Quantity, value and reorder status per ingredient and outlet |
 | **Restaurant Wastage Analysis** | What is thrown away, why, and what it costs |
 
-**Desk pages**: **Restaurant POS** (`/desk/resto-pos`), **Kitchen Display** (`/desk/resto-kitchen-display`) and **Floor Plan** (`/desk/resto-floor-plan`).
+**Desk pages**: **Restaurant POS** (`/app/resto-pos`), **Kitchen Display** (`/app/resto-kitchen-display`) and **Floor Plan** (`/app/resto-floor-plan`).
 
 The **RestoBook workspace** has:
 - **8 number cards**: Sales Today, Bills Today, Guests Today, Open Orders, Bookings Today, Tickets in the Kitchen, Ingredients Running Low, Wastage This Week

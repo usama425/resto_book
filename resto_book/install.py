@@ -138,7 +138,7 @@ def after_install():
 	setup_settings()
 	sync_custom_fields()
 	frappe.db.commit()
-	print(_("RestoBook installed. Open /desk/restobook to get started."))
+	print(_("RestoBook installed. Open /app/restobook to get started."))
 
 
 def after_migrate():

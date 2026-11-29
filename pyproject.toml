@@ -4,12 +4,12 @@ authors = [
     { name = "Usama Abdullah", email = "uabdullah425@gmail.com" }
 ]
 description = "Restaurant and cloud kitchen operations on Frappe: touch POS with table service, real-time kitchen display, recipe costing with ingredient stock deduction, online table reservations, wastage and stock counts, and day closing with cash reconciliation (ERPNext optional)"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 readme = "README.md"
 license = { file = "license.txt" }
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=16.0.0" # Installed and managed by bench.
+    # "frappe~=15.0.0" # Installed and managed by bench.
 ]
 
 [build-system]
@@ -20,7 +20,7 @@ build-backend = "flit_core.buildapi"
 name = "resto_book"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
+frappe = ">=15.0.0,<16.0.0"
 
 [tool.ruff]
 line-length = 110
