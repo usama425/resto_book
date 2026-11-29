@@ -1,0 +1,34 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="rb-web rb-menu">
+	<h1>{{ _("Our Menu") }}</h1>
+	{% if outlet %}<p class="rb-web__muted">{{ outlet | e }}</p>{% endif %}
+	<nav class="rb-menu__nav">{% for c in categories %}<a href="#cat-{{ loop.index }}">{{ c.name | e }}</a>{% endfor %}</nav>
+	{% for c in categories %}
+	<section class="rb-menu__section" id="cat-{{ loop.index }}">
+		<h2 style="border-color: {{ c.color or '#b45309' }}">{{ c.name | e }}</h2>
+		{% if c.description %}<p class="rb-web__muted">{{ c.description | e }}</p>{% endif %}
+		{% for i in c["items"] %}
+		<div class="rb-menu__item {{ 'is-sold-out' if not i.available else '' }}">
+			{% if i.image %}<img src="{{ i.image }}" alt="{{ i.item_name | e }}" loading="lazy">{% endif %}
+			<div class="rb-menu__body">
+				<div class="rb-menu__top"><b>{{ i.item_name | e }}</b><span>{{ frappe.format(i.price, {"fieldtype": "Currency"}) }}</span></div>
+				{% if i.description %}<div class="rb-web__muted">{{ i.description | e }}</div>{% endif %}
+				<div class="rb-menu__tags">
+					{% if i.is_vegan %}<span>{{ _("Vegan") }}</span>{% elif i.is_vegetarian %}<span>{{ _("Vegetarian") }}</span>{% endif %}
+					{% if i.is_gluten_free %}<span>{{ _("Gluten free") }}</span>{% endif %}
+					{% if i.is_spicy %}<span>{{ _("Spicy") }}</span>{% endif %}
+					{% if i.allergens %}<span class="rb-menu__allergen">{{ _("Contains") }}: {{ i.allergens | e }}</span>{% endif %}
+					{% if not i.available %}<span class="rb-menu__sold">{{ _("Sold out today") }}</span>{% endif %}
+				</div>
+			</div>
+		</div>
+		{% endfor %}
+	</section>
+	{% else %}
+	<div class="rb-web__card">{{ _("The menu is being updated. Please check back soon.") }}</div>
+	{% endfor %}
+	<p class="rb-menu__book"><a class="btn btn-primary" href="/book-a-table">{{ _("Book a Table") }}</a></p>
+</div>
+{% endblock %}

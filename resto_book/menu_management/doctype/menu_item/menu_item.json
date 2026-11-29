@@ -1,0 +1,371 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:item_name",
+ "creation": "2026-11-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_name",
+  "category",
+  "course",
+  "kitchen_station",
+  "column_break_1",
+  "price",
+  "is_active",
+  "available",
+  "column_break_2",
+  "available_from",
+  "available_to",
+  "prep_minutes",
+  "section_break_3",
+  "image",
+  "description",
+  "column_break_4",
+  "is_vegetarian",
+  "is_vegan",
+  "is_gluten_free",
+  "is_spicy",
+  "allergens",
+  "show_on_digital_menu",
+  "section_break_5",
+  "modifier_groups",
+  "column_break_6",
+  "channel_prices",
+  "section_break_7",
+  "recipe",
+  "food_cost",
+  "column_break_8",
+  "food_cost_percent",
+  "gross_margin",
+  "column_break_9",
+  "target_food_cost_percent",
+  "suggested_price"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Dish",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Menu Category",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "category.course",
+   "fetch_if_empty": 1,
+   "fieldname": "course",
+   "fieldtype": "Select",
+   "label": "Course",
+   "options": "Starter\nMain\nSide\nDessert\nDrink\nOther"
+  },
+  {
+   "fetch_from": "category.kitchen_station",
+   "fetch_if_empty": 1,
+   "fieldname": "kitchen_station",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Kitchen Station",
+   "options": "Kitchen Station"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Menu Price",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "On the Menu"
+  },
+  {
+   "default": "1",
+   "description": "Untick when the dish has sold out (86).",
+   "fieldname": "available",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Available Now"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Optional, e.g. breakfast dishes.",
+   "fieldname": "available_from",
+   "fieldtype": "Time",
+   "label": "Orderable From"
+  },
+  {
+   "fieldname": "available_to",
+   "fieldtype": "Time",
+   "label": "Orderable Until"
+  },
+  {
+   "fieldname": "prep_minutes",
+   "fieldtype": "Int",
+   "label": "Prep Time (Minutes)"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Guest Information"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Menu Description"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_vegetarian",
+   "fieldtype": "Check",
+   "label": "Vegetarian"
+  },
+  {
+   "fieldname": "is_vegan",
+   "fieldtype": "Check",
+   "label": "Vegan"
+  },
+  {
+   "fieldname": "is_gluten_free",
+   "fieldtype": "Check",
+   "label": "Gluten Free"
+  },
+  {
+   "fieldname": "is_spicy",
+   "fieldtype": "Check",
+   "label": "Spicy"
+  },
+  {
+   "description": "e.g. nuts, dairy, shellfish",
+   "fieldname": "allergens",
+   "fieldtype": "Data",
+   "label": "Allergens"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_digital_menu",
+   "fieldtype": "Check",
+   "label": "Show on Digital Menu"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Modifiers and Channel Prices"
+  },
+  {
+   "fieldname": "modifier_groups",
+   "fieldtype": "Table MultiSelect",
+   "label": "Modifier Groups",
+   "options": "Menu Item Modifier"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Overrides the menu price (and channel markup) on that channel.",
+   "fieldname": "channel_prices",
+   "fieldtype": "Table",
+   "label": "Channel Prices",
+   "options": "Menu Item Price"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Costing",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "recipe",
+   "fieldtype": "Link",
+   "label": "Recipe",
+   "no_copy": 1,
+   "options": "Recipe",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "food_cost",
+   "fieldtype": "Currency",
+   "label": "Food Cost per Portion",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "food_cost_percent",
+   "fieldtype": "Percent",
+   "label": "Food Cost %",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross_margin",
+   "fieldtype": "Currency",
+   "label": "Gross Margin per Portion",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "target_food_cost_percent",
+   "fieldtype": "Percent",
+   "label": "Target Food Cost %",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "suggested_price",
+   "fieldtype": "Currency",
+   "label": "Suggested Price",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Menu Management",
+ "name": "Menu Item",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Cashier",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Waiter",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kitchen Staff",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Storekeeper",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Restaurant Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Restaurant Storekeeper",
+   "write": 0
+  }
+ ],
+ "search_fields": "category",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

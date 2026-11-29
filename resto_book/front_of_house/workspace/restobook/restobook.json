@@ -1,0 +1,502 @@
+{
+ "charts": [
+  {
+   "chart_name": "Daily Sales",
+   "label": "Daily Sales"
+  },
+  {
+   "chart_name": "Sales by Channel",
+   "label": "Sales by Channel"
+  },
+  {
+   "chart_name": "Weekly Wastage Cost",
+   "label": "Weekly Wastage Cost"
+  },
+  {
+   "chart_name": "Orders by Type",
+   "label": "Orders by Type"
+  }
+ ],
+ "content": "[{\"id\": \"rbw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today</b></span>\", \"col\": 12}}, {\"id\": \"rbw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales Today\", \"col\": 3}}, {\"id\": \"rbw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bills Today\", \"col\": 3}}, {\"id\": \"rbw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Guests Today\", \"col\": 3}}, {\"id\": \"rbw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Orders\", \"col\": 3}}, {\"id\": \"rbw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bookings Today\", \"col\": 3}}, {\"id\": \"rbw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Tickets in the Kitchen\", \"col\": 3}}, {\"id\": \"rbw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Ingredients Running Low\", \"col\": 3}}, {\"id\": \"rbw0000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Wastage This Week\", \"col\": 3}}, {\"id\": \"rbw0000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"rbw0000010\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Service</b></span>\", \"col\": 12}}, {\"id\": \"rbw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Restaurant POS\", \"col\": 4}}, {\"id\": \"rbw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Floor Plan\", \"col\": 4}}, {\"id\": \"rbw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Kitchen Display\", \"col\": 4}}, {\"id\": \"rbw0000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Reservations\", \"col\": 4}}, {\"id\": \"rbw0000015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Menu Engineering\", \"col\": 4}}, {\"id\": \"rbw0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Day Closing\", \"col\": 4}}, {\"id\": \"rbw0000017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"rbw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Sales\", \"col\": 8}}, {\"id\": \"rbw0000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sales by Channel\", \"col\": 4}}, {\"id\": \"rbw0000020\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Weekly Wastage Cost\", \"col\": 8}}, {\"id\": \"rbw0000021\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Orders by Type\", \"col\": 4}}, {\"id\": \"rbw0000022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"rbw0000023\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"rbw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Front of House\", \"col\": 4}}, {\"id\": \"rbw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Kitchen\", \"col\": 4}}, {\"id\": \"rbw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Menu\", \"col\": 4}}, {\"id\": \"rbw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Inventory\", \"col\": 4}}, {\"id\": \"rbw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"rbw0000029\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-05 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "sell",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "RestoBook",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Front of House",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Restaurant POS",
+   "link_count": 0,
+   "link_to": "resto-pos",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Floor Plan",
+   "link_count": 0,
+   "link_to": "resto-floor-plan",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Restaurant Order",
+   "link_count": 0,
+   "link_to": "Restaurant Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Table Reservation",
+   "link_count": 0,
+   "link_to": "Table Reservation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dining Table",
+   "link_count": 0,
+   "link_to": "Dining Table",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Day Closing",
+   "link_count": 0,
+   "link_to": "Day Closing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Kitchen",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Kitchen Display",
+   "link_count": 0,
+   "link_to": "resto-kitchen-display",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Kitchen Order",
+   "link_count": 0,
+   "link_to": "Kitchen Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Kitchen Station",
+   "link_count": 0,
+   "link_to": "Kitchen Station",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Menu",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Menu Item",
+   "link_count": 0,
+   "link_to": "Menu Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Menu Category",
+   "link_count": 0,
+   "link_to": "Menu Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Modifier Group",
+   "link_count": 0,
+   "link_to": "Modifier Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Recipe",
+   "link_count": 0,
+   "link_to": "Recipe",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inventory",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ingredient",
+   "link_count": 0,
+   "link_to": "Ingredient",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ingredient Purchase",
+   "link_count": 0,
+   "link_to": "Ingredient Purchase",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Wastage Entry",
+   "link_count": 0,
+   "link_to": "Wastage Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ingredient Stock Count",
+   "link_count": 0,
+   "link_to": "Ingredient Stock Count",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ingredient Ledger Entry",
+   "link_count": 0,
+   "link_to": "Ingredient Ledger Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 8,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Restaurant Sales Summary",
+   "link_count": 0,
+   "link_to": "Restaurant Sales Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Table Reservation Analysis",
+   "link_count": 0,
+   "link_to": "Table Reservation Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Day Closing Register",
+   "link_count": 0,
+   "link_to": "Day Closing Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Menu Engineering",
+   "link_count": 0,
+   "link_to": "Menu Engineering",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Kitchen Performance",
+   "link_count": 0,
+   "link_to": "Kitchen Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Food Cost Analysis",
+   "link_count": 0,
+   "link_to": "Food Cost Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Ingredient Stock Balance",
+   "link_count": 0,
+   "link_to": "Ingredient Stock Balance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Restaurant Wastage Analysis",
+   "link_count": 0,
+   "link_to": "Restaurant Wastage Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "RestoBook Settings",
+   "link_count": 0,
+   "link_to": "RestoBook Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Restaurant Outlet",
+   "link_count": 0,
+   "link_to": "Restaurant Outlet",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Order Channel",
+   "link_count": 0,
+   "link_to": "Order Channel",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Restaurant Payment Method",
+   "link_count": 0,
+   "link_to": "Restaurant Payment Method",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Front of House",
+ "name": "RestoBook",
+ "number_cards": [
+  {
+   "label": "Sales Today",
+   "number_card_name": "Sales Today"
+  },
+  {
+   "label": "Bills Today",
+   "number_card_name": "Bills Today"
+  },
+  {
+   "label": "Guests Today",
+   "number_card_name": "Guests Today"
+  },
+  {
+   "label": "Open Orders",
+   "number_card_name": "Open Orders"
+  },
+  {
+   "label": "Bookings Today",
+   "number_card_name": "Bookings Today"
+  },
+  {
+   "label": "Tickets in the Kitchen",
+   "number_card_name": "Tickets in the Kitchen"
+  },
+  {
+   "label": "Ingredients Running Low",
+   "number_card_name": "Ingredients Running Low"
+  },
+  {
+   "label": "Wastage This Week",
+   "number_card_name": "Wastage This Week"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Restaurant Manager"
+  },
+  {
+   "role": "Restaurant Cashier"
+  },
+  {
+   "role": "Restaurant Waiter"
+  },
+  {
+   "role": "Kitchen Staff"
+  },
+  {
+   "role": "Restaurant Storekeeper"
+  }
+ ],
+ "sequence_id": 15.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Restaurant POS",
+   "link_to": "resto-pos",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Floor Plan",
+   "link_to": "resto-floor-plan",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Kitchen Display",
+   "link_to": "resto-kitchen-display",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "Calendar",
+   "label": "Reservations",
+   "link_to": "Table Reservation",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Menu Engineering",
+   "link_to": "Menu Engineering",
+   "stats_filter": "",
+   "type": "Report"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Day Closing",
+   "link_to": "Day Closing",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "RestoBook"
+}

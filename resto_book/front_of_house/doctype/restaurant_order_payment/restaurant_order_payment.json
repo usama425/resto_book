@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "payment_method",
+  "amount",
+  "tendered",
+  "change_given",
+  "reference",
+  "is_cash"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "payment_method",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Payment Method",
+   "options": "Restaurant Payment Method",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Applied to the bill (tip included). Leave empty to pay the rest.",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount"
+  },
+  {
+   "columns": 2,
+   "fieldname": "tendered",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cash Tendered"
+  },
+  {
+   "columns": 1,
+   "fieldname": "change_given",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Change",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Reference"
+  },
+  {
+   "fetch_from": "payment_method.is_cash",
+   "fieldname": "is_cash",
+   "fieldtype": "Check",
+   "label": "Cash",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Front of House",
+ "name": "Restaurant Order Payment",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

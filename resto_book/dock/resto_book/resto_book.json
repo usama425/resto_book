@@ -1,0 +1,55 @@
+{
+ "app": "resto_book",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "armchair",
+   "link_to": "Front of House",
+   "link_type": "Sidebar",
+   "title": "Front of House"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "utensils",
+   "link_to": "Menu Management",
+   "link_type": "Sidebar",
+   "title": "Menu"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "chef-hat",
+   "link_to": "Kitchen Operations",
+   "link_type": "Sidebar",
+   "title": "Kitchen"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "package",
+   "link_to": "Inventory Control",
+   "link_type": "Sidebar",
+   "title": "Inventory"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "Restaurant Setup",
+   "link_type": "Sidebar",
+   "title": "Setup"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "resto_book",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

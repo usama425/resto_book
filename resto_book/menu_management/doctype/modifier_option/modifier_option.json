@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "option_name",
+  "price_delta",
+  "is_default",
+  "ingredient",
+  "ingredient_qty"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "option_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Option",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "price_delta",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price +/-"
+  },
+  {
+   "columns": 1,
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Default"
+  },
+  {
+   "columns": 2,
+   "fieldname": "ingredient",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Uses Ingredient",
+   "options": "Ingredient"
+  },
+  {
+   "columns": 2,
+   "description": "Negative to use less, e.g. 'no cheese'.",
+   "fieldname": "ingredient_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty (Recipe Units)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Menu Management",
+ "name": "Modifier Option",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

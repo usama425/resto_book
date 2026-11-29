@@ -1,0 +1,7 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 560px;">
+	<p>{{ _("Hello {0},").format(guest_name | e) }}</p>
+	<p>{{ _("Your table at <b>{0}</b> is booked for <b>{1}</b>, {2} guests.").format(outlet | e, when, party_size) }}</p>
+	<p>{{ _("Booking reference: {0}").format(reference) }}</p>
+	<p><a href="{{ manage_url }}" style="background: #b45309; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none;">{{ _("View or cancel your booking") }}</a></p>
+	<p style="color: #64748b; font-size: 12px;">{{ _("Plans changed? Cancelling lets us offer the table to someone else.") }}</p>
+</div>

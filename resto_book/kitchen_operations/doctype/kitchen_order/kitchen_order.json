@@ -1,0 +1,293 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-05 10:00:00.000000",
+ "default_print_format": "RestoBook Kitchen Ticket",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "outlet",
+  "kitchen_station",
+  "restaurant_order",
+  "column_break_1",
+  "kot_no",
+  "kot_type",
+  "status",
+  "priority",
+  "column_break_2",
+  "order_type",
+  "table",
+  "covers",
+  "waiter",
+  "business_date",
+  "section_break_3",
+  "items",
+  "notes",
+  "section_break_4",
+  "fired_on",
+  "started_on",
+  "column_break_5",
+  "ready_on",
+  "served_on",
+  "column_break_6",
+  "prep_minutes",
+  "is_late"
+ ],
+ "fields": [
+  {
+   "default": "KOT-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "KOT-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "outlet",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Outlet",
+   "options": "Restaurant Outlet",
+   "read_only": 1
+  },
+  {
+   "fieldname": "kitchen_station",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Station",
+   "options": "Kitchen Station",
+   "read_only": 1
+  },
+  {
+   "fieldname": "restaurant_order",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Order",
+   "options": "Restaurant Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kot_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Ticket No.",
+   "read_only": 1
+  },
+  {
+   "default": "New",
+   "fieldname": "kot_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Ticket Type",
+   "options": "New\nVoid\nRe-fire",
+   "read_only": 1
+  },
+  {
+   "default": "Queued",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Queued\nIn Progress\nReady\nServed\nCancelled"
+  },
+  {
+   "default": "Normal",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Normal\nRush"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "order_type",
+   "fieldtype": "Data",
+   "label": "Order Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "table",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Table",
+   "options": "Dining Table",
+   "read_only": 1
+  },
+  {
+   "fieldname": "covers",
+   "fieldtype": "Int",
+   "label": "Guests",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waiter",
+   "fieldtype": "Link",
+   "label": "Server",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "business_date",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "label": "Business Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Kitchen Order Item"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Ticket Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Timing"
+  },
+  {
+   "fieldname": "fired_on",
+   "fieldtype": "Datetime",
+   "label": "Fired",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ready_on",
+   "fieldtype": "Datetime",
+   "label": "Ready",
+   "read_only": 1
+  },
+  {
+   "fieldname": "served_on",
+   "fieldtype": "Datetime",
+   "label": "Served",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prep_minutes",
+   "fieldtype": "Float",
+   "label": "Prep Time (Minutes)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_late",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Late",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kitchen Operations",
+ "name": "Kitchen Order",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kitchen Staff",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Waiter",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Cashier",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

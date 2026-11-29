@@ -1,0 +1,398 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "default_outlet",
+  "column_break_3",
+  "daily_order_numbers",
+  "section_break_4",
+  "prices_include_tax",
+  "tax_label",
+  "tax_rate",
+  "column_break_5",
+  "service_charge_percent",
+  "service_charge_on",
+  "column_break_6",
+  "round_total_to",
+  "max_cashier_discount_percent",
+  "tab_break_7",
+  "section_break_8",
+  "warn_after_minutes",
+  "late_after_minutes",
+  "column_break_9",
+  "kitchen_sound",
+  "tab_break_10",
+  "section_break_11",
+  "allow_negative_stock",
+  "auto_86_out_of_stock",
+  "column_break_12",
+  "low_stock_alerts",
+  "default_target_food_cost",
+  "tab_break_13",
+  "section_break_14",
+  "allow_online_reservations",
+  "auto_confirm_online",
+  "max_online_party_size",
+  "column_break_15",
+  "slot_minutes",
+  "dining_minutes",
+  "buffer_minutes",
+  "column_break_16",
+  "min_notice_minutes",
+  "max_days_ahead",
+  "no_show_after_minutes",
+  "section_break_17",
+  "reservation_terms",
+  "tab_break_18",
+  "section_break_19",
+  "denominations"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Outlet"
+  },
+  {
+   "description": "Used when a document does not name its outlet.",
+   "fieldname": "default_outlet",
+   "fieldtype": "Link",
+   "label": "Default Outlet",
+   "options": "Restaurant Outlet"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Order #1, #2... restart every business day, per outlet.",
+   "fieldname": "daily_order_numbers",
+   "fieldtype": "Check",
+   "label": "Number Orders Per Business Day"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Taxes and Charges"
+  },
+  {
+   "default": "1",
+   "fieldname": "prices_include_tax",
+   "fieldtype": "Check",
+   "label": "Menu Prices Include Tax"
+  },
+  {
+   "default": "VAT",
+   "fieldname": "tax_label",
+   "fieldtype": "Data",
+   "label": "Tax Label"
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "service_charge_percent",
+   "fieldtype": "Percent",
+   "label": "Service Charge"
+  },
+  {
+   "default": "Dine-in Only",
+   "fieldname": "service_charge_on",
+   "fieldtype": "Select",
+   "label": "Apply Service Charge To",
+   "options": "Dine-in Only\nAll Orders"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "e.g. 0.05 or 1. Leave 0 for no rounding.",
+   "fieldname": "round_total_to",
+   "fieldtype": "Float",
+   "label": "Round Bill Total To",
+   "precision": "2"
+  },
+  {
+   "default": "10",
+   "fieldname": "max_cashier_discount_percent",
+   "fieldtype": "Percent",
+   "label": "Max Discount Without a Manager"
+  },
+  {
+   "fieldname": "tab_break_7",
+   "fieldtype": "Tab Break",
+   "label": "Kitchen"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Kitchen Display"
+  },
+  {
+   "default": "10",
+   "fieldname": "warn_after_minutes",
+   "fieldtype": "Int",
+   "label": "Ticket Turns Amber After (Minutes)"
+  },
+  {
+   "default": "15",
+   "fieldname": "late_after_minutes",
+   "fieldtype": "Int",
+   "label": "Ticket Is Late After (Minutes)"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "kitchen_sound",
+   "fieldtype": "Check",
+   "label": "Play a Sound for New Tickets"
+  },
+  {
+   "fieldname": "tab_break_10",
+   "fieldtype": "Tab Break",
+   "label": "Inventory"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "default": "1",
+   "description": "Sales never stop because theoretical stock went below zero; the next stock count corrects it.",
+   "fieldname": "allow_negative_stock",
+   "fieldtype": "Check",
+   "label": "Allow Negative Stock"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_86_out_of_stock",
+   "fieldtype": "Check",
+   "label": "Mark Dishes Unavailable When an Ingredient Runs Out"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "low_stock_alerts",
+   "fieldtype": "Check",
+   "label": "Notify Storekeepers About Low Stock"
+  },
+  {
+   "default": "30",
+   "description": "Used to suggest menu prices from recipe cost.",
+   "fieldname": "default_target_food_cost",
+   "fieldtype": "Percent",
+   "label": "Target Food Cost %"
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Reservations"
+  },
+  {
+   "description": "Guests book at <b>/book-a-table</b>.",
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Online Booking"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_online_reservations",
+   "fieldtype": "Check",
+   "label": "Accept Online Reservations"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_confirm_online",
+   "fieldtype": "Check",
+   "label": "Confirm Online Bookings Automatically"
+  },
+  {
+   "default": "8",
+   "fieldname": "max_online_party_size",
+   "fieldtype": "Int",
+   "label": "Largest Party Bookable Online"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "slot_minutes",
+   "fieldtype": "Int",
+   "label": "Booking Slot (Minutes)"
+  },
+  {
+   "default": "90",
+   "fieldname": "dining_minutes",
+   "fieldtype": "Int",
+   "label": "Table Time per Booking (Minutes)"
+  },
+  {
+   "default": "15",
+   "fieldname": "buffer_minutes",
+   "fieldtype": "Int",
+   "label": "Reset Time Between Bookings (Minutes)"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "fieldname": "min_notice_minutes",
+   "fieldtype": "Int",
+   "label": "Minimum Notice (Minutes)"
+  },
+  {
+   "default": "30",
+   "fieldname": "max_days_ahead",
+   "fieldtype": "Int",
+   "label": "Bookable Days Ahead"
+  },
+  {
+   "default": "20",
+   "fieldname": "no_show_after_minutes",
+   "fieldtype": "Int",
+   "label": "Mark No-Show After (Minutes Late)"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reservation_terms",
+   "fieldtype": "Small Text",
+   "label": "Booking Terms (Shown to Guests)"
+  },
+  {
+   "fieldname": "tab_break_18",
+   "fieldtype": "Tab Break",
+   "label": "Day Closing"
+  },
+  {
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break",
+   "label": "Cash Count"
+  },
+  {
+   "default": "500\n100\n50\n20\n10\n5\n2\n1\n0.5\n0.25",
+   "description": "One note or coin value per line, used for the cash count.",
+   "fieldname": "denominations",
+   "fieldtype": "Small Text",
+   "label": "Cash Denominations"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Restaurant Setup",
+ "name": "RestoBook Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Cashier",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Waiter",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kitchen Staff",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Storekeeper",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

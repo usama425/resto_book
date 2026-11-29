@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "menu_item",
+  "item_name",
+  "qty",
+  "rate",
+  "modifiers",
+  "modifier_data",
+  "modifier_amount",
+  "amount",
+  "notes",
+  "course",
+  "kitchen_station",
+  "sent_qty",
+  "kot_status",
+  "void_reason",
+  "food_cost"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "menu_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Dish",
+   "options": "Menu Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "menu_item.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Dish Name",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "modifiers",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Options",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modifier_data",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Options (Data)"
+  },
+  {
+   "fieldname": "modifier_amount",
+   "fieldtype": "Currency",
+   "label": "Options Price",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Kitchen Note"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Select",
+   "label": "Course",
+   "options": "Starter\nMain\nSide\nDessert\nDrink\nOther"
+  },
+  {
+   "fieldname": "kitchen_station",
+   "fieldtype": "Link",
+   "label": "Kitchen Station",
+   "options": "Kitchen Station",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_qty",
+   "fieldtype": "Float",
+   "label": "Sent to Kitchen",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "default": "Not Sent",
+   "fieldname": "kot_status",
+   "fieldtype": "Select",
+   "label": "Kitchen Status",
+   "no_copy": 1,
+   "options": "Not Sent\nSent\nReady\nServed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "void_reason",
+   "fieldtype": "Data",
+   "label": "Void Reason",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "food_cost",
+   "fieldtype": "Currency",
+   "label": "Food Cost",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Front of House",
+ "name": "Restaurant Order Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

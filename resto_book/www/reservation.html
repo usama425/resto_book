@@ -1,0 +1,42 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="rb-web">
+	<h1>{{ _("Your Booking") }}</h1>
+	{% if not booking %}
+	<div class="rb-web__card">{{ _("We could not find this booking. Please use the link from your confirmation email, or call us.") }}</div>
+	{% else %}
+	<div class="rb-web__card rb-manage">
+		<h3>{{ booking.outlet | e }}</h3>
+		<p><b>{{ booking.when }}</b> · {{ booking.party_size }} {{ _("guests") }}</p>
+		<p>{{ _("Name") }}: {{ booking.guest_name | e }} · {{ _("Reference") }}: {{ booking.reference }}</p>
+		<p>{{ _("Status") }}: <span class="rb-web__pill">{{ _(booking.status) }}</span></p>
+		{% if booking.can_cancel %}
+		<button class="btn btn-default rb-manage__cancel">{{ _("Cancel My Booking") }}</button>
+		{% endif %}
+	</div>
+	<p><a href="/book-a-table">{{ _("Make another booking") }}</a></p>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const btn = document.querySelector(".rb-manage__cancel");
+	if (!btn) return;
+	btn.addEventListener("click", () => {
+		if (!window.confirm({{ _("Cancel this booking?") | tojson }})) return;
+		frappe.call({
+			method: "resto_book.api.cancel_my_booking",
+			type: "POST",
+			args: { token: {{ token | tojson }} },
+			freeze: true,
+			callback() {
+				window.location.reload();
+			},
+		});
+	});
+});
+</script>
+{% endblock %}

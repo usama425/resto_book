@@ -1,0 +1,124 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="rb-web">
+	<h1>{{ _("Book a Table") }}</h1>
+	{% if not enabled or not outlets %}
+	<div class="rb-web__card">{{ _("Online booking is not available right now. Please call us to reserve.") }}</div>
+	{% else %}
+	<form class="rb-web__card rb-book" autocomplete="on">
+		<div class="rb-web__grid">
+			{% if outlets | length > 1 %}
+			<label>{{ _("Restaurant") }}
+				<select name="outlet" class="form-control">{% for o in outlets %}<option value="{{ o.name | e }}">{{ o.name | e }}</option>{% endfor %}</select>
+			</label>
+			{% else %}<input type="hidden" name="outlet" value="{{ outlets[0].name | e }}">{% endif %}
+			<label>{{ _("Date") }}<input type="date" name="date" class="form-control" min="{{ min_date }}" max="{{ max_date }}" value="{{ min_date }}" required></label>
+			<label>{{ _("Guests") }}
+				<select name="party_size" class="form-control">{% for n in range(1, max_party + 1) %}<option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+			</label>
+		</div>
+		<div class="rb-book__slots-head">{{ _("Choose a time") }}</div>
+		<div class="rb-book__slots"><span class="rb-web__muted">{{ _("Pick a date to see the free times.") }}</span></div>
+		<div class="rb-book__details" hidden>
+			<div class="rb-web__grid">
+				<label>{{ _("Name") }}<input name="guest_name" class="form-control" maxlength="140" required></label>
+				<label>{{ _("Phone") }}<input name="phone" type="tel" class="form-control" maxlength="40" required></label>
+				<label>{{ _("Email (for the confirmation)") }}<input name="email" type="email" class="form-control"></label>
+				<label>{{ _("Occasion") }}
+					<select name="occasion" class="form-control"><option value=""></option>
+					{% for o in ["Birthday", "Anniversary", "Business", "Date Night", "Other"] %}<option value="{{ o }}">{{ _(o) }}</option>{% endfor %}</select>
+				</label>
+			</div>
+			<label>{{ _("Special requests (allergies, high chair...)") }}<textarea name="special_requests" class="form-control" rows="2" maxlength="1000"></textarea></label>
+			{% if terms %}<p class="rb-web__muted">{{ terms | e }}</p>{% endif %}
+			<button type="submit" class="btn btn-primary">{{ _("Book Now") }}</button>
+		</div>
+	</form>
+	<div class="rb-web__card rb-book__done" hidden></div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{%- set messages = {
+	"looking": _("Looking for free tables..."),
+	"none": _("No free tables that day for this party. Try another date or call us."),
+	"booked": _("You are booked!"),
+	"received": _("Request received"),
+	"guests": _("guests"),
+	"reference": _("Reference"),
+	"see_you": _("We look forward to seeing you."),
+	"will_confirm": _("We will confirm your table shortly."),
+	"manage": _("View or cancel your booking"),
+} -%}
+<script>
+frappe.ready(() => {
+	const T = {{ messages | tojson }};
+	const form = document.querySelector(".rb-book");
+	if (!form) return;
+	const slotsBox = form.querySelector(".rb-book__slots");
+	const details = form.querySelector(".rb-book__details");
+	let chosen = null;
+	const value = (name) => (form.elements[name] ? form.elements[name].value : "");
+	const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+	function loadSlots() {
+		chosen = null;
+		details.hidden = true;
+		slotsBox.innerHTML = `<span class="rb-web__muted">${escape(T.looking)}</span>`;
+		frappe.call({
+			method: "resto_book.api.booking_slots",
+			args: { outlet: value("outlet"), date: value("date"), party_size: value("party_size") },
+			callback(r) {
+				const slots = r.message || [];
+				slotsBox.innerHTML = slots.length
+					? slots.map((s) => `<button type="button" class="btn btn-default btn-sm" data-value="${escape(s.value)}">${escape(s.label)}</button>`).join("")
+					: `<span class="rb-web__muted">${escape(T.none)}</span>`;
+			},
+		});
+	}
+
+	slotsBox.addEventListener("click", (e) => {
+		const btn = e.target.closest("[data-value]");
+		if (!btn) return;
+		slotsBox.querySelectorAll("button").forEach((b) => b.classList.remove("btn-primary"));
+		btn.classList.add("btn-primary");
+		chosen = btn.dataset.value;
+		details.hidden = false;
+	});
+	["date", "party_size", "outlet"].forEach((name) => form.elements[name] && form.elements[name].addEventListener("change", loadSlots));
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		if (!chosen) return;
+		frappe.call({
+			method: "resto_book.api.book_table",
+			type: "POST",
+			args: {
+				outlet: value("outlet"),
+				start: chosen,
+				party_size: value("party_size"),
+				guest_name: value("guest_name"),
+				phone: value("phone"),
+				email: value("email"),
+				occasion: value("occasion"),
+				special_requests: value("special_requests"),
+			},
+			freeze: true,
+			callback(r) {
+				if (!r.message) return;
+				const done = document.querySelector(".rb-book__done");
+				const confirmed = r.message.status === "Confirmed";
+				done.innerHTML = `<h3>${escape(confirmed ? T.booked : T.received)}</h3>
+					<p>${escape(r.message.when)} · ${escape(value("party_size"))} ${escape(T.guests)} · ${escape(T.reference)} <b>${escape(r.message.reference)}</b></p>
+					<p>${escape(confirmed ? T.see_you : T.will_confirm)}</p>
+					<p><a href="${escape(r.message.manage_url)}">${escape(T.manage)}</a></p>`;
+				form.hidden = true;
+				done.hidden = false;
+			},
+		});
+	});
+	loadSlots();
+});
+</script>
+{% endblock %}

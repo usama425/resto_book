@@ -1,0 +1,34 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "creation": "2026-11-05 10:00:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inventory Control",
+ "name": "Restaurant Wastage Analysis",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Wastage Entry",
+ "report_name": "Restaurant Wastage Analysis",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Restaurant Manager"
+  },
+  {
+   "role": "Restaurant Storekeeper"
+  },
+  {
+   "role": "Kitchen Staff"
+  }
+ ]
+}

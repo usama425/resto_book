@@ -1,0 +1,330 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:ingredient_name",
+ "creation": "2026-11-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ingredient_name",
+  "ingredient_group",
+  "is_active",
+  "column_break_1",
+  "stock_unit",
+  "recipe_unit",
+  "recipe_units_per_stock_unit",
+  "column_break_2",
+  "purchase_unit",
+  "stock_units_per_purchase_unit",
+  "section_break_3",
+  "stock_qty",
+  "stock_status",
+  "column_break_4",
+  "reorder_level",
+  "reorder_qty",
+  "column_break_5",
+  "storage",
+  "shelf_life_days",
+  "section_break_6",
+  "valuation_rate",
+  "last_purchase_rate",
+  "column_break_7",
+  "stock_value",
+  "standard_rate",
+  "section_break_8",
+  "preferred_supplier",
+  "allergens",
+  "column_break_9",
+  "notes",
+  "section_break_10",
+  "stock_by_outlet"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "ingredient_name",
+   "fieldtype": "Data",
+   "label": "Ingredient",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Produce",
+   "fieldname": "ingredient_group",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Group",
+   "options": "Meat\nPoultry\nSeafood\nDairy\nProduce\nBakery\nDry Goods\nSpices\nOils and Sauces\nBeverages\nAlcohol\nFrozen\nPackaging\nCleaning\nOther"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Kg",
+   "fieldname": "stock_unit",
+   "fieldtype": "Select",
+   "label": "Stock Unit",
+   "options": "Kg\ng\nL\nml\nNos\nPortion\nPack\nCase\nBottle\nCan\nDozen\nBunch\nTray\nBag",
+   "reqd": 1
+  },
+  {
+   "default": "g",
+   "fieldname": "recipe_unit",
+   "fieldtype": "Select",
+   "label": "Recipe Unit",
+   "options": "Kg\ng\nL\nml\nNos\nPortion\nPack\nCase\nBottle\nCan\nDozen\nBunch\nTray\nBag",
+   "reqd": 1
+  },
+  {
+   "default": "1000",
+   "description": "e.g. 1000 g per Kg",
+   "fieldname": "recipe_units_per_stock_unit",
+   "fieldtype": "Float",
+   "label": "Recipe Units per Stock Unit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Kg",
+   "fieldname": "purchase_unit",
+   "fieldtype": "Select",
+   "label": "Purchase Unit",
+   "options": "Kg\ng\nL\nml\nNos\nPortion\nPack\nCase\nBottle\nCan\nDozen\nBunch\nTray\nBag"
+  },
+  {
+   "default": "1",
+   "description": "e.g. a case of 12 bottles",
+   "fieldname": "stock_units_per_purchase_unit",
+   "fieldtype": "Float",
+   "label": "Stock Units per Purchase Unit"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "fieldname": "stock_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "In Stock (All Outlets)",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "default": "OK",
+   "fieldname": "stock_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Stock Status",
+   "no_copy": 1,
+   "options": "OK\nLow\nOut",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reorder_level",
+   "fieldtype": "Float",
+   "label": "Reorder Level (Stock Units)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "reorder_qty",
+   "fieldtype": "Float",
+   "label": "Reorder Qty (Stock Units)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Dry Store",
+   "fieldname": "storage",
+   "fieldtype": "Select",
+   "label": "Storage",
+   "options": "Dry Store\nChiller\nFreezer\nBar\nOther"
+  },
+  {
+   "fieldname": "shelf_life_days",
+   "fieldtype": "Int",
+   "label": "Shelf Life (Days)"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Cost",
+   "permlevel": 1
+  },
+  {
+   "description": "Moving average of purchases.",
+   "fieldname": "valuation_rate",
+   "fieldtype": "Currency",
+   "label": "Valuation Rate (per Stock Unit)",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_purchase_rate",
+   "fieldtype": "Currency",
+   "label": "Last Purchase Rate (per Stock Unit)",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "stock_value",
+   "fieldtype": "Currency",
+   "label": "Stock Value",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Used for costing until the first purchase.",
+   "fieldname": "standard_rate",
+   "fieldtype": "Currency",
+   "label": "Standard Rate (per Stock Unit)",
+   "permlevel": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Supplier and Notes"
+  },
+  {
+   "fieldname": "preferred_supplier",
+   "fieldtype": "Data",
+   "label": "Preferred Supplier"
+  },
+  {
+   "fieldname": "allergens",
+   "fieldtype": "Data",
+   "label": "Allergens"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Stock by Outlet"
+  },
+  {
+   "fieldname": "stock_by_outlet",
+   "fieldtype": "HTML",
+   "label": "Stock by Outlet"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Inventory Control",
+ "name": "Ingredient",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Restaurant Storekeeper",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Kitchen Staff",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Restaurant Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Restaurant Storekeeper",
+   "write": 0
+  }
+ ],
+ "search_fields": "ingredient_group,stock_unit",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
