@@ -25,7 +25,7 @@ def table(outlet: str, number: str) -> str:
 
 def make_order(outlet: str, items, order_type="Dine-in", table_no="T1", **values):
 	"""items: (dish, qty) or (dish, qty, modifier_data)."""
-	doc = frappe.get_doc(
+	return frappe.get_doc(
 		{
 			"doctype": "Restaurant Order",
 			"outlet": outlet,
@@ -38,7 +38,6 @@ def make_order(outlet: str, items, order_type="Dine-in", table_no="T1", **values
 			**values,
 		}
 	).insert()
-	return doc
 
 
 def pay(order, method="Card", tendered=None):

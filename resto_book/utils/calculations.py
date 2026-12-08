@@ -105,10 +105,7 @@ def order_totals(
 		sum(line_amount(l.get("qty"), l.get("rate"), l.get("modifier_amount")) for l in lines)
 	)
 	value = max(float(discount_value or 0), 0)
-	if discount_type == "Amount":
-		discount = min(value, items_total)
-	else:
-		discount = items_total * min(value, 100) / 100
+	discount = min(value, items_total) if discount_type == "Amount" else items_total * min(value, 100) / 100
 	discount = money(discount)
 	subtotal = money(items_total - discount)
 	service = money(subtotal * float(service_charge_percent or 0) / 100) if apply_service_charge else 0.0
