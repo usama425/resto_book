@@ -180,9 +180,7 @@ def validate_modifier_choice(groups: dict, chosen: dict) -> list[str]:
 			problems.append(f"{group}: choose at least {rule['min']}")
 		if int(rule.get("max") or 0) and len(picked) > int(rule["max"]):
 			problems.append(f"{group}: choose at most {rule['max']}")
-	for group in chosen:
-		if group not in groups:
-			problems.append(f"{group} is not offered for this dish")
+	problems.extend(f"{group} is not offered for this dish" for group in chosen if group not in groups)
 	return problems
 
 
@@ -462,6 +460,6 @@ def menu_engineering(items: list[dict]) -> list[dict]:
 			(True, False): "Plowhorse",
 			(False, True): "Puzzle",
 			(False, False): "Dog",
-		}[(popular, profitable)]
+		}[popular, profitable]
 		out.append({**i, "mix_percent": round(mix, 2), "classification": label})
 	return out
