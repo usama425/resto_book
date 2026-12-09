@@ -1,6 +1,7 @@
 """Pure-logic tests: no database needed."""
 
 from datetime import date, datetime, time, timedelta
+from typing import ClassVar
 
 from frappe.tests.utils import FrappeTestCase
 
@@ -226,11 +227,11 @@ class TestStock(FrappeTestCase):
 
 
 class TestReservations(FrappeTestCase):
-	HOURS = [
+	HOURS: ClassVar[list[dict]] = [
 		{"weekday": "Friday", "opens_at": "18:00:00", "closes_at": "01:00:00"},
 		{"weekday": "Thursday", "opens_at": timedelta(hours=12), "closes_at": timedelta(hours=15)},
 	]
-	TABLES = [
+	TABLES: ClassVar[list[dict]] = [
 		{"name": "T2", "seats": 2, "min_party": 1, "sort_order": 1},
 		{"name": "T4", "seats": 4, "min_party": 1, "sort_order": 2},
 		{"name": "T6", "seats": 6, "min_party": 3, "sort_order": 3},
