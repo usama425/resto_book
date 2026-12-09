@@ -58,7 +58,10 @@ class DayClosing(Document):
 				"tip_amount",
 			],
 		)
-		total = lambda field: calc.money(sum(flt(o.get(field)) for o in orders))  # noqa: E731
+
+		def total(field):
+			return calc.money(sum(flt(o.get(field)) for o in orders))
+
 		self.orders_count = len(orders)
 		self.covers = sum(cint(o.covers) for o in orders)
 		self.gross_sales = total("items_total")
