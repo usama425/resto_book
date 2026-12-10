@@ -3,7 +3,10 @@
 from datetime import date, datetime, time, timedelta
 from typing import ClassVar
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
 from resto_book.utils.calculations import (
 	KOT_FLOW,
@@ -39,7 +42,7 @@ from resto_book.utils.calculations import (
 LINES = [{"qty": 2, "rate": 12, "modifier_amount": 1.5}, {"qty": 1, "rate": 9.5}]  # 27 + 9.5 = 36.5
 
 
-class TestBills(FrappeTestCase):
+class TestBills(UnitTestCase):
 	def test_inclusive_tax_with_service_and_discount(self):
 		t = order_totals(
 			LINES,
@@ -119,7 +122,7 @@ class TestBills(FrappeTestCase):
 		)  # not offered
 
 
-class TestKitchen(FrappeTestCase):
+class TestKitchen(UnitTestCase):
 	def test_only_new_quantities_are_fired(self):
 		deltas = kitchen_deltas(
 			[
@@ -172,7 +175,7 @@ RECIPES = {
 UNIT_COSTS = {"Tomatoes": 0.0025, "Olive Oil": 0.009, "Dough": 0.6, "Mozzarella": 0.011}  # per g / ml / piece
 
 
-class TestRecipes(FrappeTestCase):
+class TestRecipes(UnitTestCase):
 	def test_gross_quantity(self):
 		self.assertAlmostEqual(gross_qty(900, 10), 1000)
 		self.assertEqual(gross_qty(100, 0), 100)
@@ -208,7 +211,7 @@ class TestRecipes(FrappeTestCase):
 		self.assertEqual(f["suggested_price"], 12.6)
 
 
-class TestStock(FrappeTestCase):
+class TestStock(UnitTestCase):
 	def test_moving_average(self):
 		self.assertAlmostEqual(moving_average(10, 5, 10, 7), 6)
 		self.assertEqual(moving_average(0, 5, 10, 7), 7)
@@ -226,7 +229,7 @@ class TestStock(FrappeTestCase):
 		self.assertEqual(stock_status(1, 0), "OK")
 
 
-class TestReservations(FrappeTestCase):
+class TestReservations(UnitTestCase):
 	HOURS: ClassVar[list[dict]] = [
 		{"weekday": "Friday", "opens_at": "18:00:00", "closes_at": "01:00:00"},
 		{"weekday": "Thursday", "opens_at": timedelta(hours=12), "closes_at": timedelta(hours=15)},
@@ -284,7 +287,7 @@ class TestReservations(FrappeTestCase):
 		self.assertEqual(business_date(datetime(2026, 11, 7, 9, 0), time(4, 0)), date(2026, 11, 7))
 
 
-class TestClosingAndMenu(FrappeTestCase):
+class TestClosingAndMenu(UnitTestCase):
 	def test_cash_drawer(self):
 		counted = denomination_total(
 			[
