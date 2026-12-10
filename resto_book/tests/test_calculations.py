@@ -22,9 +22,12 @@ from resto_book.utils.calculations import (
 	food_cost_figures,
 	gross_qty,
 	kitchen_deltas,
+	line_amount,
 	line_costs,
 	menu_engineering,
+	minutes_between,
 	moving_average,
+	net_price,
 	opening_windows,
 	order_kitchen_status,
 	order_totals,
@@ -36,6 +39,7 @@ from resto_book.utils.calculations import (
 	settle_payments,
 	stock_status,
 	ticket_state,
+	to_stock_units,
 	validate_modifier_choice,
 )
 
@@ -317,3 +321,22 @@ class TestClosingAndMenu(UnitTestCase):
 			result, {"Burger": "Plowhorse", "Steak": "Star", "Salad": "Plowhorse", "Soup": "Dog"}
 		)
 		self.assertEqual(menu_engineering([]), [])
+
+
+class TestLinesAndUnits(UnitTestCase):
+	def test_line_amount_includes_modifiers(self):
+		self.assertEqual(line_amount(2, 10, 1.5), 23)
+		self.assertEqual(line_amount(None, 10), 0)
+
+	def test_net_price(self):
+		self.assertAlmostEqual(net_price(118, 18), 100)
+		self.assertEqual(net_price(118, 18, prices_include_tax=False), 118)
+		self.assertEqual(net_price(50, 0), 50)
+
+	def test_stock_units(self):
+		self.assertEqual(to_stock_units(500, 1000), 0.5)
+		self.assertEqual(to_stock_units(3, 0), 3)
+
+	def test_minutes_between(self):
+		self.assertEqual(minutes_between(datetime(2026, 5, 1, 19, 0), datetime(2026, 5, 1, 19, 1, 30)), 1.5)
+		self.assertEqual(minutes_between(None, datetime(2026, 5, 1, 19, 0)), 0)
