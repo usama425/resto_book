@@ -25,8 +25,8 @@ class RestoBookSettings(Document):
 			if cint(self.get(field)) < 5:
 				frappe.throw(_("{0} must be at least 5 minutes.").format(_(self.meta.get_label(field))))
 		values = []
-		for line in (self.denominations or "").splitlines():
-			line = line.strip()
+		for raw in (self.denominations or "").splitlines():
+			line = raw.strip()
 			if not line:
 				continue
 			if flt(line) <= 0:
